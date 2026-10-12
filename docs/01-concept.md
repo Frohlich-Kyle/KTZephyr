@@ -177,6 +177,43 @@ signal. The *Zephyr* gets **Kyle's own accent color**, ideally matching how he's
 actually painted the kill team — recognizably his, structurally identical,
 zero risk.
 
+### Color: green phosphor CRT (11Oct2026)
+
+**All UI chrome is a green-phosphor terminal.** Hardpoints, hover readouts, the
+weapon cards, the helm — green text and green line art on near-black, as 40k
+depicts its cogitator screens.
+
+Why it's a strong fit:
+
+- **It is the schematic direction, colored.** Line art on black *is* what a
+  phosphor screen looks like, so the art direction and the look are the same
+  decision rather than two competing ones.
+- **It collapses the palette problem.** One hue, varied by brightness. A
+  hardpoint's whole life — ready, armed, firing, cooling, cold — becomes a
+  luminance ramp rather than five separate colors.
+- **The "accent color" question largely dissolves** (see
+  [05-open-questions.md](05-open-questions.md)): phosphor green is the accent.
+  Kyle's team colors can still appear, but as a secondary mark rather than the
+  identity.
+
+Proposed luminance/hue ramp, to be tuned in the build:
+
+| State | Treatment |
+|---|---|
+| Ready | mid phosphor green, steady |
+| Hovered | brighter green, slight bloom |
+| Armed | **amber** — classic second CRT phosphor, reads as warning |
+| Firing | white-hot core |
+| Spent | very dim grey-green, dead phosphor |
+
+Optional period texture, used sparingly: faint scanlines, slight bloom/glow,
+subtle flicker. Enough to read as a CRT; not so much it hurts to use at a table.
+
+**Legal note:** green-on-black phosphor terminals are real 1970s–80s hardware and
+a generic retro-computing look, decades older than 40k. The *aesthetic* is free.
+The reference screenshot (`reference/mood-ref-green-crt-DO-NOT-TRACE.png`) is
+GW-derivative and is mood only — never traced, never published, gitignored.
+
 ### Reference upstream, not sideways
 
 Basing the design on *another game's* ships only swaps whose IP is being echoed.

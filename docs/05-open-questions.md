@@ -46,8 +46,10 @@ four** (see [../data/warrants-of-trade.md](../data/warrants-of-trade.md)). Still
 needed:
 
 - ~~**CP ceiling**~~ — resolved: **no limit**, so a numeric counter, not pips.
-- **Accent color** and **hull proportions sketch** — Kyle is doing both himself,
-  in his own time. Not blocked on anyone else.
+- ~~**Accent color**~~ — largely resolved 11Oct2026: **green phosphor CRT** is the
+  UI's identity (see [01-concept.md](01-concept.md)). A team-color secondary mark
+  is still open.
+- **Hull proportions sketch** — Kyle is doing this himself, in his own time.
 
 ## 6. Phase filtering — **Kyle's call**
 
