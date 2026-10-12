@@ -183,6 +183,51 @@ like.
 
 ---
 
+## How to decide these things yourself (12Oct2026)
+
+Three questions that answer most structural decisions in this project.
+
+### 1. SVG or HTML?
+
+> **SVG is for pictures. HTML is for documents.**
+
+*Does this need to sit at a specific spot in a drawing?*
+
+- **Yes → SVG.** Hull, hardpoints, the hover card pinned above a dot. These live
+  in the ship's coordinate space and must scale with it.
+- **No → HTML.** Anything mostly text, that wraps, stacks or scrolls. SVG has no
+  text wrapping and no flexbox; fighting it is misery.
+
+The `WeaponPanel` is a page of text that *floats over* the ship rather than being
+part of it → HTML overlay.
+
+### 2. Where do I split a component?
+
+> **Split by lifetime and ownership, not by appearance.**
+
+*How many exist at once? Who decides when it appears?*
+
+| | `WeaponCard` (hover) | `WeaponPanel` (click) |
+|---|---|---|
+| How many exist | five — one per hardpoint | one at most |
+| Who decides | the hovered dot | the page |
+
+Different answers → different components. This is the rule most often gotten
+wrong: things that look alike often belong apart, and things that look nothing
+alike sometimes belong together.
+
+### 3. Where does state live?
+
+> **At the lowest level that still covers everyone who needs it.**
+
+- Hover affects only things inside one dot → stays in the dot. If CSS can do it,
+  use no state at all.
+- Clicking must open something owned by the page → state **lifts up** to the page.
+
+Lift only when something *outside* needs to know.
+
+---
+
 ## Next.js specifics
 
 | Thing | Why it matters |

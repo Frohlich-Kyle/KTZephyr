@@ -67,7 +67,8 @@ flattened composite; that would duplicate every gun image and freeze the layout.
 | Asset | Format | Size | Notes |
 |---|---|---|---|
 | Ship hull | **SVG** | `viewBox` ~1000×300 | Hardpoints as separately named elements |
-| Guns (5) | SVG, or WebP ~800px wide | | Only loaded when a card opens |
+| Hardpoint dot | **PNG pixel art, 7×7 native** | shown at 56 (8×) | Two frames: `hardpointOFF.png`, `hardpointON.png` |
+| Guns (5) | **PNG pixel art, 64×64 native** | shown at 1–4× | Only loaded when a card opens |
 | Warrant scroll | **1 SVG** | | Recolored per warrant |
 | Background | tile or procedural | 512×512 if tiled | **Not** one long image |
 | Helm panel | SVG + reused gun art | | Composed, never flattened |
@@ -77,6 +78,35 @@ Naming: lowercase-hyphenated, matching the `id` in the data files
 data rather than hand-maintained.
 
 ---
+
+## Pixel art rules (decided 12Oct2026)
+
+The art direction is pixel art on a green-phosphor CRT, which changes the usual
+raster workflow in one important way:
+
+> **Draw at the smallest size needed and scale UP by whole numbers. Never scale
+> down, and never by a fraction.**
+
+Downscaling has to *delete* pixels, so it averages away the deliberate one-pixel
+rims and highlights that make pixel art read. Upscaling by an integer duplicates
+pixels exactly and stays crisp.
+
+- **One master file per asset, at native (small) size.** Kyle's goal of avoiding
+  multiple versions still holds — the master is just the *small* one.
+- **Native sizes with many whole-number multiples.** 64 is ideal (×2, ×3, ×4, ×8
+  all clean); 96 if more detail is needed. Avoid sizes like 80 or 50.
+- **64 → 256 is perfect. 64 → 200 is a smeared mess.**
+- Always pair with `image-rendering: pixelated` in CSS, or the browser smooths it.
+
+### Current native sizes
+
+| Asset | Native | Displayed at |
+|---|---|---|
+| Hardpoint dot | 7×7 | 56 (8×) |
+| Gun art | **64×64** | 64 (1×) on the helm panel, 192–256 (3–4×) on the weapon card |
+
+Picking the *smallest* required appearance as native is what lets one file serve
+both the helm icon and the big card art.
 
 ## Compression — we don't get Next's optimizer
 

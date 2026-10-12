@@ -3,6 +3,50 @@
 Append-only. New entries at the top. Record the *reason*, not just the outcome —
 the reason is what's still useful in three months.
 
+## 2026-10-12 — spent hardpoints are red, not grey
+
+- **Kyle's idea: a used cannon turns red, stays hoverable, can't be fired.**
+  Supersedes the earlier "dim grey, dead phosphor" treatment.
+- **Accepted as the better design:** grey recedes, red announces — and which
+  battery is gone is glanceable information, not something to fade away. Keeping
+  it hoverable preserves reference value: the card still opens.
+- Consistent with the color-hierarchy rule, since it carries information rather
+  than flavor (the sanctioned exception).
+- **Accessibility constraint added, mandatory:** red–green is the most common
+  colorblindness axis (~8% of men), so **red must not be the only cue**. The
+  spent sprite must also differ in *shape* — slash, cracked rim, hollow center —
+  legible at 7×7 without color. Nearly free given the frame-based pipeline.
+- Recorded in [01-concept.md](01-concept.md).
+
+## 2026-10-12 — color hierarchy: art trumps the green theme
+
+- **Kyle's call: full-color art wins; the green phosphor UI sits behind it.**
+  Readability beats in-world consistency. The CSS phosphor-tint option was
+  offered and rejected.
+- **Affirmed as the stronger design, not just the simpler one:** color is the
+  eye's strongest channel, so restricting it to the weapon art makes color carry
+  *meaning* rather than decoration. All-green would flatten the hierarchy.
+- **Follow-on constraint recorded:** nothing else in the UI may be colorful, or
+  the art's priority dilutes. Amber "armed" is the sanctioned exception since it
+  carries information.
+- Recorded in [01-concept.md](01-concept.md).
+
+## 2026-10-12 — pixel art sizing rules
+
+- Kyle asked how big to draw the weapon art, wanting **one master file scaled
+  down** to avoid multiple versions.
+- **Corrected: that inverts for pixel art.** Downscaling deletes pixels and
+  averages away the deliberate one-pixel rims and highlights; pixel art only
+  stays crisp scaling **up by whole numbers**. His goal still holds — one file —
+  but the master is the *smallest* size needed, not the largest.
+- **Gun art: 64×64 native.** Chosen because 64 has many whole-number multiples
+  (×2, ×3, ×4, ×8), it carries enough detail for a cannon without becoming an
+  illustration, and it reads as the same visual family as the 7×7 hardpoint.
+  Displayed at 1× on the helm panel and 3–4× on the weapon card — which is what
+  lets a single file serve both.
+- Rules and current native sizes recorded in
+  [08-asset-pipeline.md](08-asset-pipeline.md).
+
 ## 2026-10-11 — stack switched to React/Next/TS; asset strategy set
 
 **Supersedes the vanilla-HTML decision.** Full reasoning in

@@ -73,16 +73,25 @@ During play it's the quietest region: a reference you glance at, plus a small
 **used** toggle per rack for single-use gear — reversible, unlike anything else
 on the ship.
 
-## Frame 3 — Hardpoint hover/tap
+## Frame 3 — Hover: the WeaponCard
 
-Battery pulses, leader line brightens, compact readout appears beside it: mode
-name, one-line summary, READY. Cheap and reversible. Mid-game this alone answers
-"wait, did I already use the lances?"
+The dot lights (bright frame swaps in) and a small **WeaponCard** appears just
+above it: the weapon's name and a small image. Cheap and reversible. Mid-game
+this alone answers "wait, did I already use the lances?"
 
-## Frame 4 — Full targeting solution
+**Terminology (Kyle's, 12Oct2026):** the *card* is this small hover box. The
+bigger thing that opens on click is the **panel**. Five WeaponCards exist (one per
+hardpoint, inside the SVG); at most one WeaponPanel exists (owned by the page, in
+HTML).
 
-Tap again for the complete rules card: full text, dice, area, conditions. Still
-no commitment. Must be readable at arm's length in bad lighting.
+## Frame 4 — Click: the WeaponPanel
+
+Clicking opens the **WeaponPanel**: full name, large art, the statline, the
+special rules, and the FIRE button. Still no commitment until FIRE. Must be
+readable at arm's length in bad lighting.
+
+Built as an **HTML overlay**, not SVG — it's a page of text floating over the
+ship, not part of the drawing. See [09-react-notes.md](09-react-notes.md).
 
 ## Frame 5 — `AUTHORIZE` → the dive
 

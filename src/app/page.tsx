@@ -9,7 +9,7 @@ export default function Home() {
       </p>
 
       <svg viewBox = "0 0 1000 300">
-        <Hardpoint x={620} y={180} label="Macrocannon" onSelect={() => {}}/>
+        <Hardpoint x={620} y={180} label="Plasma Battery" art="/art/guns/plasma-battery.png" spent={true} onSelect={() => {}}/>
       </svg>
     </div>
   );

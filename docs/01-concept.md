@@ -204,7 +204,45 @@ Proposed luminance/hue ramp, to be tuned in the build:
 | Hovered | brighter green, slight bloom |
 | Armed | **amber** — classic second CRT phosphor, reads as warning |
 | Firing | white-hot core |
-| Spent | very dim grey-green, dead phosphor |
+| Spent | **red, and visibly broken** — see below |
+
+### Color hierarchy: art wins (12Oct2026, Kyle)
+
+**Full-color art takes visual priority over the green theme. The phosphor UI sits
+*behind* it.** Readability for the user beats in-world consistency — a green
+monochrome CRT couldn't really display a cyan plasma core, and that's accepted.
+
+Why it's the stronger choice, not just the easier one: color is the eye's
+strongest signal. With all chrome monochrome and **only** the weapon art in
+color, color stops being decoration and becomes *meaning* — "this is the thing
+you are looking at." An all-green screen would be weaker, because nothing equally
+saturated stands out.
+
+**The discipline this requires:** nothing else may become colorful. Every colored
+pixel elsewhere dilutes the art's priority. The **amber armed state** is the one
+sanctioned exception, because it carries information rather than flavor.
+
+Practical consequence: guns are drawn in full color and displayed untinted. The
+CSS phosphor-tint option was considered and rejected.
+
+### Spent hardpoints are red, not grey (12Oct2026, Kyle)
+
+Supersedes the earlier "dim grey, dead phosphor" note. **A spent battery goes
+red, stays hoverable, and cannot be fired.**
+
+Why red beats grey: grey *recedes*, red *announces*. Which battery is gone is
+information you need at a glance, not something that should fade into the hull.
+Keeping it hoverable preserves its reference value — the card still opens, so it
+remains useful even when the gun isn't.
+
+This is a sanctioned use of color under the hierarchy rule above, because it
+carries information rather than flavor.
+
+**Accessibility constraint, mandatory:** red–green is the most common
+colorblindness axis (~8% of men). **Red must never be the only difference.** The
+spent sprite (`hardpointSPENT.png`) must also differ in *shape* — a slash, a
+cracked rim, a hollowed center — so it reads without color at 7×7. Cheap, since
+the pipeline is already frame-based.
 
 Optional period texture, used sparingly: faint scanlines, slight bloom/glow,
 subtle flicker. Enough to read as a CRT; not so much it hurts to use at a table.
