@@ -69,6 +69,15 @@ A fourth behavior joins the three above: the armory's per-item `used` flags are
 **reversible**, unlike every other spent-state in the app, because not all
 equipment is single-use and a mis-tap must cost nothing.
 
+### `pinnedId` (12Oct2026)
+
+**At most one card may be pinned**, so the pinned hardpoint's id lives on the
+page, not in any Hardpoint. This is the `selectedId` referred to elsewhere, with
+a clearer name.
+
+Hover stays local (pure CSS inside each Hardpoint) and is **suppressed entirely
+while `pinnedId` is set**.
+
 **Ephemeral, never persisted:** camera position, which card is open, animation
 progress, hover state. If it can be re-derived, don't store it.
 

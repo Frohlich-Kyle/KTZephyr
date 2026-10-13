@@ -3,6 +3,31 @@
 Append-only. New entries at the top. Record the *reason*, not just the outcome —
 the reason is what's still useful in three months.
 
+## 2026-10-12 — WeaponPanel cancelled; the card pins instead
+
+- **Kyle's idea, adopted:** the hover card shows name, gun art **and rules text**;
+  clicking **pins** it open and reveals FIRE / dismiss beneath. There is no
+  separate panel — the pinned card *is* the panel.
+- **Accepted as better than the two-component design.** In the old version the
+  information *moved* between hover and click, forcing a re-orient and re-read.
+  Here it never moves, so the stats are readable *while* deciding — which is what
+  an irreversible choice needs. Also deletes a component.
+- **Unplanned benefit: it solves mobile.** No hover on a phone means a tap pins
+  directly; the design degrades gracefully instead of needing a separate touch
+  path. Largely answers open question 9.
+- **Three consequences recorded in [02-storyboard.md](02-storyboard.md):**
+  rules text needs `<foreignObject>` (HTML inside SVG) since SVG text cannot
+  wrap; the box must flip above/below and left/right to avoid overflowing near
+  hull edges; and **pinned suppresses hover** so two cards can never compete and
+  fire the wrong gun.
+- **First unavoidable React state:** `pinnedId` on the page, since only one card
+  pins at a time. Hover remains pure CSS and local.
+
+### Progress this session
+First working interactive piece: `Hardpoint` renders OFF/ON/SPENT pixel frames,
+hover reveals gun art and a label, `spent` greys the art and turns the label red
+via a dynamic className. VT323 terminal font applied app-wide.
+
 ## 2026-10-12 — spent hardpoints are red, not grey
 
 - **Kyle's idea: a used cannon turns red, stays hoverable, can't be fired.**

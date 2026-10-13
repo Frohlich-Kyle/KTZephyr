@@ -73,25 +73,45 @@ During play it's the quietest region: a reference you glance at, plus a small
 **used** toggle per rack for single-use gear — reversible, unlike anything else
 on the ship.
 
-## Frame 3 — Hover: the WeaponCard
+## Frame 3 — Hover: the WeaponCard (revised 12Oct2026)
 
 The dot lights (bright frame swaps in) and a small **WeaponCard** appears just
 above it: the weapon's name and a small image. Cheap and reversible. Mid-game
 this alone answers "wait, did I already use the lances?"
 
-**Terminology (Kyle's, 12Oct2026):** the *card* is this small hover box. The
-bigger thing that opens on click is the **panel**. Five WeaponCards exist (one per
-hardpoint, inside the SVG); at most one WeaponPanel exists (owned by the page, in
-HTML).
+**Revised:** the hover card now shows **name, gun art, and the rules text** —
+everything except the decision. Kyle's reasoning: in a two-stage design the
+information *moves* between hover and click, forcing a re-read; here it never
+moves, so you read the stats while deciding.
 
-## Frame 4 — Click: the WeaponPanel
+**Terminology:** the *card* is this box. There is no separate panel — see Frame 4.
 
-Clicking opens the **WeaponPanel**: full name, large art, the statline, the
-special rules, and the FIRE button. Still no commitment until FIRE. Must be
-readable at arm's length in bad lighting.
+## Frame 4 — Click: pin the card (revised 12Oct2026)
 
-Built as an **HTML overlay**, not SVG — it's a page of text floating over the
-ship, not part of the drawing. See [09-react-notes.md](09-react-notes.md).
+**Clicking pins the hover card open** and reveals the decision beneath it — FIRE
+or dismiss. Nothing is re-laid-out; the card simply stops following the mouse and
+grows a pair of buttons. Still no commitment until FIRE.
+
+**`WeaponPanel` is cancelled as a separate component.** The pinned card *is* the
+panel. One component, one visual language, and the information never jumps.
+
+### Three problems this creates, and their answers
+
+1. **Rules text needs wrapping, which SVG `<text>` cannot do.** Use
+   **`<foreignObject>`** — real HTML inside the SVG. Keeps the hull coordinate
+   pinning, gains flexbox and text wrapping.
+2. **The box will overflow near the hull's edges.** It must flip above/below and
+   left/right based on where its hardpoint sits. Standard tooltip-positioning
+   work.
+3. **Hover and pinned must negotiate.** Rule: **pinned wins — hover is suppressed
+   entirely while a card is pinned.** Otherwise two cards compete and the wrong
+   gun could be fired.
+
+### Why this also solves mobile
+
+There is no hover on a phone, so a tap simply pins directly. The design degrades
+gracefully rather than needing a separate touch path — which largely answers
+open question 9.
 
 ## Frame 5 — `AUTHORIZE` → the dive
 
