@@ -4,6 +4,7 @@
 
 export type Weapon = {
   id: string;
+  title: string;
   name: string;
   art: string;
   atk: number;
@@ -20,6 +21,7 @@ export type Weapon = {
 export const weapons: Weapon[] = [
   {
     id: "macrocannon",
+    title: "Mars Pattern",
     name: "Macrocannon",
     art: "/art/guns/macrocannon.png",
     atk: 5,
@@ -31,6 +33,7 @@ export const weapons: Weapon[] = [
   },
   {
     id: "guided-shell",
+    title: "Vortex",
     name: "Guided Shell",
     art: "/art/guns/guided-shell.png",
     atk: 5,
@@ -42,6 +45,7 @@ export const weapons: Weapon[] = [
   },
   {
     id: "cluster-bomb",
+    title: "Jovian Missile Battery",
     name: "Cluster Bomb",
     art: "/art/guns/cluster-bomb.png",
     atk: 5,
@@ -53,6 +57,7 @@ export const weapons: Weapon[] = [
   },
   {
     id: "archeotech-beam",
+    title: "Star-flare",
     name: "Archeotech Beam",
     art: "/art/guns/archeotech-beam.png",
     atk: 4,
@@ -64,6 +69,7 @@ export const weapons: Weapon[] = [
   },
   {
     id: "plasma-battery",
+    title: "Ryza Pattern",
     name: "Plasma Battery",
     art: "/art/guns/plasma-battery.png",
     atk: 5,

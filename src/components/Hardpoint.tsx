@@ -58,7 +58,10 @@ export default function Hardpoint({weapon, spent, onSelect}: HardpointProp){
                         height={64}
                         className={`[image-rendering:pixelated] ${spent ? "grayscale brightness-75" : ""}`}
                     />
-                    <div className={`w-full text-[14px] ${spent ? "text-red-400" : "text-green-400"}`}>
+                    <div className={`w-full text-[11px] ${spent ? "text-red-400" : "text-green-400"}`}>
+                        {weapon.title}
+                    </div>
+                    <div className={`w-full text-[16px] ${spent ? "text-red-400" : "text-green-400"}`}>
                         {weapon.name}
                     </div>
                     <div className="w-full text-[12px] text-green-400">
