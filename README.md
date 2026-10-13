@@ -34,6 +34,7 @@ over the two rules data files — see [05](docs/05-open-questions.md).
 | [docs/07-legal-checklist.md](docs/07-legal-checklist.md) | Finite, closed checklist: content inventory, conduct, non-GW legal items, escape hatch |
 | [docs/08-asset-pipeline.md](docs/08-asset-pipeline.md) | What to draw, what *not* to draw, formats, compression, loading |
 | [docs/09-react-notes.md](docs/09-react-notes.md) | React & Next.js concepts written against this app — start here when coding |
+| [docs/10-backlog.md](docs/10-backlog.md) | What's left to build, weighted — start here when picking up work |
 | [docs/decision-log.md](docs/decision-log.md) | Dated record of what was decided and why |
 
 ## How to keep these current

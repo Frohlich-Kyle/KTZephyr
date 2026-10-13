@@ -17,7 +17,15 @@ animatable.
 
 ---
 
-## 1. The warrants: one scroll, not seven
+## 1. The warrants: seven scrolls on a shared base
+
+**Revised 13Oct2026** — see [10-backlog.md](10-backlog.md). Kyle wants a distinct
+icon per warrant (sealed black letter for Coerce, pirate map for Explore, gold
+coins for Bribe...), so these are seven separate images sharing a common scroll
+base and palette language. The original recolor-one-file plan is below for the
+record, and still applies to any future set that differs only by colour.
+
+### Original plan (superseded)
 
 Kyle's own description was "slightly recolored text scrolls." That is **one SVG
 recolored seven times**, not seven files.
