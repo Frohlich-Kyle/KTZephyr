@@ -95,6 +95,33 @@ grows a pair of buttons. Still no commitment until FIRE.
 **`WeaponPanel` is cancelled as a separate component.** The pinned card *is* the
 panel. One component, one visual language, and the information never jumps.
 
+### Card layout (12Oct2026, Kyle)
+
+Content stacks **downward from the art**, in this order:
+
+```
+   [ 64×64 gun art ]
+   NAME
+   Atk / Hit / Dmg
+   keywords (smaller)
+   ── when pinned ──
+   [ FIRE ]  [ dismiss ]
+```
+
+The whole block sits **above** the hardpoint (there are only ~120 viewBox units
+below a hardpoint at y=180 — not enough), with the block's bottom edge just above
+the dot.
+
+**Why text-below-art rather than above:** all gun art is bottom-aligned within its
+64×64 box, so every weapon's bottom edge lands at the same place regardless of
+how tall it is. Text below therefore starts at a predictable point for all five.
+Text *above* the art had to clear the tallest gun (the macrocannon's top-loading
+magazine), which meant tuning around one weapon instead of removing the problem.
+
+**This layout is the trigger for `<foreignObject>`.** Four stacked elements at
+different font sizes, plus wrapping keywords, is not worth hand-computing `y`
+offsets for — and SVG `<text>` cannot wrap at all.
+
 ### Three problems this creates, and their answers
 
 1. **Rules text needs wrapping, which SVG `<text>` cannot do.** Use

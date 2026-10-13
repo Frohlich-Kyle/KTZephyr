@@ -108,6 +108,38 @@ pixels exactly and stays crisp.
 Picking the *smallest* required appearance as native is what lets one file serve
 both the helm icon and the big card art.
 
+## Silhouette distinctness (12Oct2026, Kyle)
+
+**Every gun must be identifiable at a glance by silhouette and palette alone.**
+Kyle's stated intent, and it's load-bearing rather than decorative: **the
+hardpoint dots are all identical**, so the gun art is the *only* thing telling
+you which weapon you're looking at.
+
+Running register, to keep new art from colliding with existing art:
+
+| Weapon | Silhouette | Palette |
+|---|---|---|
+| Archeotech Beam | long and thin | red / copper |
+| Plasma Battery | boxy | white / cyan |
+| Macrocannon | stubby, multi-barrel, exposed shell rack | grey / yellow |
+| Guided Shell | horizontal torpedo, banded body, marked nose | orange / grey |
+| Cluster Bomb | **vertical** capsule, cutaway showing packed bomblets | dark casing / red |
+
+All five complete as of 12Oct2026. Closest pair is Beam vs Guided Shell (both
+long, thin, horizontal); palette separates them, and tail fins on the torpedo
+would separate them further if it ever reads ambiguously.
+
+**Legibility beats literalism (Kyle, 12Oct2026).** The cluster bomb shows its
+bomblets uncovered, though a real one would be sealed until mid-flight. Correct
+call: an icon's job is to *communicate*, not simulate — a sealed casing would be
+an unreadable grey pill. Technical illustration and game iconography break
+literalism this way routinely. Apply the same reasoning to future art.
+
+**Related principle: let the art encode the stat.** Guided Shell is Blast 2" at
+3/4 damage; Cluster Bomb is Blast 3" at 2/3 — wider and weaker. "One focused
+object" vs "many small scattered ones" makes that readable before anyone checks a
+number.
+
 ## Compression — we don't get Next's optimizer
 
 Static export means `next/image` optimization is **off**
