@@ -16,14 +16,21 @@ export default function Hardpoint({x, y, label, art, spent}: HardpointProp){
             {/* spent is the boolean that lets the hardpoint know if has been shot yet or not */}
             {/* if it has been shot, we use a different hardpoint entirely from now on to prevent hovering feedback */}
             {spent ? (
-                <image
-                    href = "/art/hardpoints/hardpointSPENT.png"
-                    x = {x - 28}
-                    y = {y - 28}
-                    width = {56}
-                    height = {56}
-                    className = "[image-rendering:pixelated] pointer-events-none"
-                />
+                <foreignObject
+                    x={x - 90}
+                    y={y - 240}
+                    width={180}
+                    height={220}
+                    className="opacity-0 group-hover:opacity-100 pointer-events-none"
+                >
+                    <div className="flex flex-col items-center text-center">
+                        <img src={art} width={64} height={64} className="[image-rendering:pixelated]" />
+                        <div className="text-[14px] text-green-400">{label}</div>
+                        <div className="text-[12px] text-green-400">A5 · 4+ · 4/5</div>
+                        <div className="text-[10px] text-green-500/70">Heavy, Silent, Saturate</div>
+                    </div>
+                </foreignObject>
+
             ) 
             :(
                 <>

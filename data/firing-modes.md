@@ -15,15 +15,19 @@ and no flavor text. This file is therefore safe to publish — see
 
 | Mode | Atk | Hit | Dmg | Weapon rules |
 |---|---|---|---|---|
-| **Archeotech Beam** | 4 | 3+ | 6/7 | Heavy (reposition only), Silent, Piercing 2 |
-| **Plasma Battery** | 5 | 4+ | 5/6 | Heavy (reposition only), Silent, Piercing 1, Lethal 5+ |
-| **Macrocannon** | 5 | 4+ | 4/5 | Heavy (reposition only), Silent, Piercing Crits 1, Saturate, Torrent 2" |
-| **Guided Shell** | 5 | 4+ | 3/4 | Heavy (reposition only), Silent, Blast 2" |
-| **Cluster Bomb** | 5 | 4+ | 2/3 | Heavy (reposition only), Silent, Blast 3" |
+| **Archeotech Beam** | 4 | 3+ | 6/7 | Heavy (reposition only), Piercing 2, Silent |
+| **Plasma Battery** | 5 | 4+ | 5/6 | Heavy (reposition only), Lethal 5+, Piercing 1, Silent |
+| **Macrocannon** | 5 | 4+ | 4/5 | Heavy (reposition only), Piercing Crits 1, Saturate, Silent, Torrent 2" |
+| **Guided Shell** | 5 | 4+ | 3/4 | Blast 2", Heavy (reposition only), Silent |
+| **Cluster Bomb** | 5 | 4+ | 2/3 | Blast 3", Heavy (reposition only), Silent |
 
-`Dmg` is normal/critical. Every profile shares **Heavy (reposition only)** and
-**Silent**, so the UI should treat those as a common footer line rather than
-repeating them on every card.
+`Dmg` is normal/critical.
+
+**Keywords are listed in the game's own alphabetical order**, which is how players
+recognise them — experienced users pattern-match the shape of the line rather
+than reading it. Note that *Heavy* and *Silent* are not a bookend pair; they just
+happen to sort near the ends, and *Blast* sorts ahead of *Heavy*. Do not re-sort,
+deduplicate, or split these into a shared footer.
 
 ### The shape of the set
 
