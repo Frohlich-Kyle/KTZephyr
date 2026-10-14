@@ -68,7 +68,7 @@ export default function Hardpoint({weapon, spent, onSelect}: HardpointProp){
                         ATK · HIT · DMG
                     </div>
                     <div className="w-full text-[12px] text-green-400">
-                        A{weapon.atk} · {weapon.hit} · { weapon.dmg}
+                        {weapon.atk} · {weapon.hit} · { weapon.dmg}
                     </div>
                     <div className="w-full text-[10px] text-green-500/70">
                         {weapon.keywords.join(", ")}
