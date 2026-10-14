@@ -23,13 +23,17 @@ per warrant — "meant to be a fun little thing." Confirmed concepts:
 
 | Warrant | Icon |
 |---|---|
-| **Coerce** | a sealed black letter — blackmail |
-| **Explore** | a pirate map, X and a trail of red dots |
-| **Bribe** | gold coins |
+| **Explore** *(done)* | pirate treasure map — red dotted trail read **bottom-to-top** to an X, grey mountains, blue lake; cream parchment, gold edging. The brown is the paper's own curl, not a rod, so the asymmetry is deliberate |
+| **Coordinate** *(done)* | converging red arrows on a blue objective — **deliberately modelled on Hearts of Iron IV battle-plan arrows**, a personal nod. Pink parchment, purple edging. Do not "fix" the abstraction |
+| **Coerce** *(done)* | black envelope outlined in red — blackmail. Charcoal parchment, red edging. The palette carries the threat before the icon resolves; low contrast is deliberate, watch it at small sizes |
+| **Bribe** *(done)* | stacked gold coins. Mint parchment, bright green edging. Shares a hue with the UI chrome, but **separated by value, not hue** — pale mint against a near-black panel is a large luminance gap, and every scroll's 1px **black keyline** decouples it from any background regardless of colour (Kyle, 14Oct2026). This only breaks if the panel field is ever made *light*, which is another reason to keep it dark |
 | Consideration | TBD |
-| Coordinate | TBD |
 | Seize | TBD |
 | Adaptable Terms | TBD |
+
+**Emerging system worth keeping deliberate: each warrant gets its own parchment /
+edging colour pair** (Explore cream+gold, Coordinate pink+purple). At the size
+these display, colour identifies a warrant before the icon resolves.
 
 **Supersedes the "one SVG recolored seven ways" plan** in
 [08-asset-pipeline.md](08-asset-pipeline.md): unique icons make these seven
