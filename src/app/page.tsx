@@ -9,7 +9,7 @@ export default function Home() {
         Sword-Class Frigate
       </p>
 
-      <svg viewBox = "120 -80 600 300" className="w-full max-w-5xl">
+      <svg viewBox = "120 -80 650 300" className="w-full max-w-5xl">
           {weapons.map((w) => (
             <Hardpoint key={w.id} weapon={w} spent={false} onSelect={() => {}} />
         ))}
