@@ -1,6 +1,5 @@
 // The five Privateer Support Assets.
 // Source of truth for the stats: data/firing-modes.md
-// Keyword wording is paraphrased, not copied — see docs/07-legal-checklist.md
 
 export type Weapon = {
   id: string;
