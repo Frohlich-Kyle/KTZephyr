@@ -26,6 +26,13 @@ export default function Home() {
     setSpentWeapons([...spentWeapons, id]);
   }
 
+  const [spentRapidGunnery, setRapidGunnery] = useState<boolean>(false);
+
+  function rapidGunnery(id: string) {
+    setSpentWeapons(spentWeapons.filter((w) => w !== id));
+    setRapidGunnery(true);
+  }
+
   return (
     <div className="flex flex-1 flex-col items-center justify-center bg-black text-zinc-200">
       <h1 className="text-5xl font-light tracking-[0.3em]">ZEPHYR</h1>
@@ -44,6 +51,8 @@ export default function Home() {
               pinned={pinnedId === w.id}
               onSelect={() => setPinnedId(pinnedId === w.id ? null : w.id)}
               onFire={() => fireWeapon(w.id)}
+              spentRapidGunnery={spentRapidGunnery}
+              onRapidGunnery={() => rapidGunnery(w.id)}
             />
         ))}
         
