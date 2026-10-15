@@ -5,9 +5,10 @@ type HardpointProp = {
     spent: boolean;
     pinned: boolean;
     onSelect: () => void;
+    onFire: () => void;
 }
 
-export default function Hardpoint({weapon, spent, pinned, onSelect}: HardpointProp){
+export default function Hardpoint({weapon, spent, pinned, onSelect, onFire}: HardpointProp){
 
     return(
         <g className="group">
@@ -80,6 +81,24 @@ export default function Hardpoint({weapon, spent, pinned, onSelect}: HardpointPr
                     </div>
                 </div>
             </foreignObject>
+            {pinned && !spent && (
+            <foreignObject
+                x={weapon.x - 60}
+                y={weapon.y + 30}
+                width={120}
+                height={60}
+                className="pointer-events-auto"
+            >
+                <div className="flex flex-col items-center border border-green-500/60 bg-green-950/90 p-2">
+                    <button
+                        onClick={onFire}
+                        className="w-full border border-red-500/70 px-2 py-1 text-[12px] text-red-400 hover:bg-red-500/20"
+                    >
+                        FIRE
+                    </button>
+                </div>
+            </foreignObject>
+        )}
         </g>
     );
 }
