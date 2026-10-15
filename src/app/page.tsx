@@ -1,7 +1,22 @@
+"use client";
+import { useState } from "react";
+
 import Hardpoint from "@/components/Hardpoint";
 import { weapons } from "@/data/weapon";
+import { WarrantOfTrade, WARRANT_SEALS} from "@/data/warrantoftrade"
+
 
 export default function Home() {
+  //things that need to be remembered by react
+  const [spentWeapons, setSpentWeapons] = useState<string[]>([]);
+  const [usedWarrants, setUsedWarrants] = useState<string[]>([]);
+  const [pickedEquipment, setPickedEquipment] = useState<string[]>([]);
+  const [numVictoryPoints, setNumVictoryPoints] = useState<number>(0);
+
+  //static values to keep in mind, but dont change except at the start
+  const warrantsUsed = usedWarrants.length;
+  const warrantsLocked = warrantsUsed >= WARRANT_SEALS;
+  const equipmentCapacity = usedWarrants.includes("consideration") ? 5 : 4
   return (
     <div className="flex flex-1 flex-col items-center justify-center bg-black text-zinc-200">
       <h1 className="text-5xl font-light tracking-[0.3em]">ZEPHYR</h1>
