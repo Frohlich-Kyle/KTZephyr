@@ -22,11 +22,18 @@ export default function Home() {
 
   //entire block for using privateer support assets
   const [isShaking, setIsShaking] = useState(false);
+  const [reloadingId, setReloadingId] = useState<string | null>(null);
 
   const triggerShake = () => {
     setIsShaking(true);
     setTimeout(() => {
       setIsShaking(false);
+    }, 300); // Matches animation duration
+  };
+  const triggerReload = (id: string) => {
+    setReloadingId(id);
+    setTimeout(() => {
+      setReloadingId(null);
     }, 300); // Matches animation duration
   };
 
@@ -39,10 +46,13 @@ export default function Home() {
   }
   //keeps track of rapid gunnery state, outside of weapons
   const [spentRapidGunnery, setRapidGunnery] = useState<boolean>(false);
+
+
   //reloads a spent weapon using rapid gunnery
   function rapidGunnery(id: string) {
     setSpentWeapons(spentWeapons.filter((w) => w !== id));
     setRapidGunnery(true);
+    triggerReload(id);
   }
 
   return (
@@ -54,7 +64,7 @@ export default function Home() {
     {/* temporary to watch whats currently pinned */}
     <p className="text-green-400">pinned: {pinnedId ?? "none"}</p> 
 
-      <svg viewBox = "120 -80 650 360" className="w-full max-w-5xl">
+      <svg viewBox ="120 -80 650 360" className="w-full max-w-5xl">
           {weapons.map((w) => (
             <Hardpoint 
               key={w.id}
@@ -65,6 +75,7 @@ export default function Home() {
               onFire={() => fireWeapon(w.id)}
               spentRapidGunnery={spentRapidGunnery}
               onRapidGunnery={() => rapidGunnery(w.id)}
+              reloading={reloadingId === w.id}
             />
         ))}
         

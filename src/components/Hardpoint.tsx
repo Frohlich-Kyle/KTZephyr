@@ -8,12 +8,13 @@ type HardpointProp = {
     onFire: () => void;
     spentRapidGunnery: boolean;
     onRapidGunnery: () => void;
+    reloading: boolean;
 }
 
-export default function Hardpoint({weapon, spent, pinned, onSelect, onFire, spentRapidGunnery, onRapidGunnery}: HardpointProp){
+export default function Hardpoint({weapon, spent, pinned, onSelect, onFire, spentRapidGunnery, onRapidGunnery, reloading}: HardpointProp){
 
     return(
-        <g className="group">
+        <g className={`group ${reloading ? "reload-shake" : ""}`}>
             <circle cx={weapon.x} cy={weapon.y} r={12} fill="transparent" onClick={onSelect} className="cursor-pointer"/>
             {/* spent is the boolean that lets the hardpoint know if has been shot yet or not */}
             {/* if it has been shot, we use a different hardpoint entirely from now on to prevent hovering feedback */}
