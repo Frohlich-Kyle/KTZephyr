@@ -243,3 +243,46 @@ Vercel makes Next, so people assume they're a package deal. With static export
 the build output is just files — host them anywhere. See
 [06-publishing-posture.md](06-publishing-posture.md) for why this project
 deliberately doesn't use Vercel.
+
+---
+
+## Troubleshooting: "I changed it and nothing happened"
+
+**Three caches can lie to you independently:** Next's `.next` build cache, the
+running dev server's in-memory state, and the browser.
+
+### CSS changes not taking effect (hit 15Oct2026, cost ~40 min)
+
+Turbopack sometimes fails to invalidate `globals.css`, and this project runs
+Tailwind through a custom Turbopack loader in `next.config.ts`, which gives it
+another place to get stuck.
+
+**Symptom:** a CSS animation or class silently does nothing, with no error.
+
+**Diagnose before changing any code** — check what the browser is actually being
+served:
+
+```bash
+CSS=$(curl -s http://localhost:3000 | grep -o '/_next/static/chunks/[^"]*\.css' | head -1)
+curl -s "http://localhost:3000$CSS" | grep -A6 'your-class-name'
+```
+
+If the served rule references something that no longer exists in your source —
+an old keyframe name, a deleted property — it's stale, not broken.
+
+**Fix, in order:**
+
+```bash
+pkill -f "next dev"
+rm -rf .next
+npm run dev
+```
+
+then **hard refresh** the browser (`Ctrl+Shift+R`). While iterating on CSS, keep
+devtools open with **Network → Disable cache** ticked.
+
+### The related trap
+
+"It doesn't work" and "it works but I can't perceive it" look identical from the
+outside. Before rewiring anything, crank the values to absurd levels. If nothing
+moves at 20px, it's plumbing; if it throws the page around, it was only tuning.

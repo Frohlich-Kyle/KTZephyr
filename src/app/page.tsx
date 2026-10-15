@@ -56,6 +56,15 @@ export default function Home() {
   }
 
   return (
+    <>
+    {/* shown only in portrait */}
+    <div className="flex flex-1 flex-col items-center justify-center bg-black text-green-400 landscape:hidden">
+        <p className="text-2xl tracking-[0.3em]">PLEASE ROTATE YOUR DEVICE</p>
+        <p className="mt-4 text-sm tracking-widest text-zinc-500">
+          To avoid more headaches and pain, also turn on rotation lock.
+        </p>
+    </div>
+
     <div className={`flex flex-1 flex-col items-center justify-center bg-black text-zinc-200 ${isShaking ? "shake" : ""}`}>
       <h1 className="text-5xl font-light tracking-[0.3em]">ZEPHYR</h1>
       <p className="mt-6 text-sm tracking-widest item-center text-zinc-500">
@@ -81,5 +90,6 @@ export default function Home() {
         
       </svg>
     </div>
+    </>
   );
 }
