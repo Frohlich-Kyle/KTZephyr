@@ -13,11 +13,18 @@ numbers in `src/data/weapon.ts`. No component changes. The `viewBox` should be
 set to the hull's proportions at that point.
 
 ## 2. Warrants of Trade — art and functionality
-- Scroll art (one SVG, recolored seven ways — see [08-asset-pipeline.md](08-asset-pipeline.md))
+- ~~Scroll art~~ — **all seven complete, 14Oct2026**
 - Data file, same shape as `weapon.ts`
 - Cards, same pattern as the weapon cards
 
 ### Art plan (Kyle, 13Oct2026)
+
+**These carry buried detail on purpose.** Coordinate's arrows are Hearts of Iron IV
+battle-plan arrows; Consideration's scale weighs specific real equipment and leans
+to the better one. The deep reading is never load-bearing — the surface reading
+always works on its own — but don't flatten or "simplify" these details: they're
+the point for Kyle, not decoration. See [[user_fulfillment_building]] in memory.
+
 A **shared scroll base** with a different colour combination and a distinct icon
 per warrant — "meant to be a fun little thing." Confirmed concepts:
 
@@ -27,9 +34,9 @@ per warrant — "meant to be a fun little thing." Confirmed concepts:
 | **Coordinate** *(done)* | converging red arrows on a blue objective — **deliberately modelled on Hearts of Iron IV battle-plan arrows**, a personal nod. Pink parchment, purple edging. Do not "fix" the abstraction |
 | **Coerce** *(done)* | black envelope outlined in red — blackmail. Charcoal parchment, red edging. The palette carries the threat before the icon resolves; low contrast is deliberate, watch it at small sizes |
 | **Bribe** *(done)* | stacked gold coins. Mint parchment, bright green edging. Shares a hue with the UI chrome, but **separated by value, not hue** — pale mint against a near-black panel is a large luminance gap, and every scroll's 1px **black keyline** decouples it from any background regardless of colour (Kyle, 14Oct2026). This only breaks if the panel field is ever made *light*, which is another reason to keep it dark |
-| Consideration | TBD |
-| Seize | TBD |
-| Adaptable Terms | TBD |
+| **Consideration** *(done)* | a balance scale with **two different items** in its pans (green and gold), beam tilted. Tan parchment, dark purple edging. The differing items are what make it read as *comparing two options* rather than generic justice; the tilt is a **verdict**, not just motion — the left pan holds frag and krak grenades, the right an armoured undersuit, which is the stronger pick, so the scale leans to it |
+
+| **Adaptable Terms** *(done)* | an asymmetric **decision tree** of orange and blue tac op cards (real KT colour coding). A **green line traces the route actually taken**, appearing twice for the two choices; a bold red **X** revokes the first pick. Bone parchment, pale blue edging, shaded, mirrored so the path flows with the scroll's curve |
 
 **Emerging system worth keeping deliberate: each warrant gets its own parchment /
 edging colour pair** (Explore cream+gold, Coordinate pink+purple). At the size
