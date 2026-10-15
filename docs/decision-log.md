@@ -3,6 +3,37 @@
 Append-only. New entries at the top. Record the *reason*, not just the outcome —
 the reason is what's still useful in three months.
 
+## 2026-10-15 — firing mechanism working; Rapid Gunnery added
+
+- **The core loop is built:** click a hardpoint to pin its card, FIRE marks the
+  weapon spent, and the sprite / art greyscale / label colour all follow from one
+  array. Pinning state is `pinnedId` on the page; `pinned` is derived per
+  hardpoint as `pinnedId === w.id`.
+- **Clicking a pinned dot again un-pins it** (toggle), so cards can be closed
+  without firing.
+- **Firing deliberately does NOT close the card** (Kyle). Reasoning: the player
+  may still want to read the statline, and a card snapping shut on click is
+  jarring. Bonus — the card visibly transitions to its spent styling in place,
+  which is better confirmation than a dismissal.
+- **Hover is NOT suppressed while something is pinned**, reversing the 12Oct
+  decision. Kyle's reason is better: you want to compare a hovered weapon's stats
+  against the pinned one. Overlap is instead avoided by **spacing hardpoints
+  apart on the hull** — justified in-fiction, since the weapons wouldn't share a
+  deck. **Constraint this creates: keep ~180+ viewBox units between neighbouring
+  hardpoints**, since that's the card width. A staggered two-tier card layout was
+  offered as an alternative and declined as potentially confusing.
+- **New feature, built by Kyle unaided: Rapid Gunnery.** An equipment that
+  reloads one already-spent weapon. Implemented as its own boolean state plus a
+  value/handler prop pair, with the button appearing only on a spent, pinned
+  weapon. Needs formal addition to the equipment design later.
+- **Array idioms now in use:** add with `[...arr, id]`, remove with
+  `arr.filter(x => x !== id)`. Both build new arrays — mutating would not
+  re-render.
+- **TypeScript gotcha worth remembering:** `w ! == id` (with a space) parses as
+  `(w!) == id` — the non-null assertion, not a negated comparison. It compiles
+  cleanly and means the opposite. A stray `!` after a variable is always
+  suspicious.
+
 ## 2026-10-12 — WeaponPanel cancelled; the card pins instead
 
 - **Kyle's idea, adopted:** the hover card shows name, gun art **and rules text**;

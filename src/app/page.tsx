@@ -8,7 +8,6 @@ import { WarrantOfTrade, WARRANT_SEALS} from "@/data/warrantoftrade"
 
 export default function Home() {
   //things that need to be remembered by react
-  const [spentWeapons, setSpentWeapons] = useState<string[]>([]);
   const [usedWarrants, setUsedWarrants] = useState<string[]>([]);
   const [pickedEquipment, setPickedEquipment] = useState<string[]>([]);
   const [numVictoryPoints, setNumVictoryPoints] = useState<number>(0);
@@ -21,20 +20,33 @@ export default function Home() {
   //for pinning windows
   const [pinnedId, setPinnedId] = useState<string | null>(null);
 
+  //entire block for using privateer support assets
+  const [isShaking, setIsShaking] = useState(false);
 
+  const triggerShake = () => {
+    setIsShaking(true);
+    setTimeout(() => {
+      setIsShaking(false);
+    }, 300); // Matches animation duration
+  };
+
+  //keeps track of weapon spent state
+  const [spentWeapons, setSpentWeapons] = useState<string[]>([]);
+  //when a weapon is used, its spent stat is updated
   function fireWeapon(id: string) {
+    triggerShake();
     setSpentWeapons([...spentWeapons, id]);
   }
-
+  //keeps track of rapid gunnery state, outside of weapons
   const [spentRapidGunnery, setRapidGunnery] = useState<boolean>(false);
-
+  //reloads a spent weapon using rapid gunnery
   function rapidGunnery(id: string) {
     setSpentWeapons(spentWeapons.filter((w) => w !== id));
     setRapidGunnery(true);
   }
 
   return (
-    <div className="flex flex-1 flex-col items-center justify-center bg-black text-zinc-200">
+    <div className={`flex flex-1 flex-col items-center justify-center bg-black text-zinc-200 ${isShaking ? "shake" : ""}`}>
       <h1 className="text-5xl font-light tracking-[0.3em]">ZEPHYR</h1>
       <p className="mt-6 text-sm tracking-widest item-center text-zinc-500">
         Sword-Class Frigate
