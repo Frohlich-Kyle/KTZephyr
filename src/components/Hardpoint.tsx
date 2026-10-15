@@ -3,14 +3,15 @@ import type { Weapon } from "@/data/weapon";
 type HardpointProp = {
     weapon: Weapon;
     spent: boolean;
+    pinned: boolean;
     onSelect: () => void;
 }
 
-export default function Hardpoint({weapon, spent, onSelect}: HardpointProp){
+export default function Hardpoint({weapon, spent, pinned, onSelect}: HardpointProp){
 
     return(
         <g className="group">
-            <circle cx={weapon.x} cy={weapon.y} r={12} fill="transparent" />
+            <circle cx={weapon.x} cy={weapon.y} r={12} fill="transparent" onClick={onSelect} className="cursor-pointer"/>
             {/* spent is the boolean that lets the hardpoint know if has been shot yet or not */}
             {/* if it has been shot, we use a different hardpoint entirely from now on to prevent hovering feedback */}
             {spent ? (
@@ -39,8 +40,7 @@ export default function Hardpoint({weapon, spent, onSelect}: HardpointProp){
                         y = {weapon.y - 28}
                         width = {56}
                         height = {56}
-                        className = "[image-rendering:pixelated] opacity-0 group-hover:opacity-100 pointer-events-none"
-                    />
+                        className={`[image-rendering:pixelated] pointer-events-none ${pinned ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}                    />
                 </>
             )}
 
@@ -49,7 +49,8 @@ export default function Hardpoint({weapon, spent, onSelect}: HardpointProp){
                 y={weapon.y - 240}
                 width={180}
                 height={220}
-                className="opacity-0 group-hover:opacity-100 pointer-events-none"
+                // checks if its pinned or not, if pinned it keeps the whole box open, if not just hover tech
+                className={pinned ? "opacity-100 pointer-events-none" : "opacity-0 group-hover:opacity-100 pointer-events-none"}
             >
                 {/* outer div: fills the box and pushes the panel to the bottom */}
                 <div className="flex h-full flex-col justify-end">

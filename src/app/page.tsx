@@ -17,17 +17,30 @@ export default function Home() {
   const warrantsUsed = usedWarrants.length;
   const warrantsLocked = warrantsUsed >= WARRANT_SEALS;
   const equipmentCapacity = usedWarrants.includes("consideration") ? 5 : 4
+
+  //for pinning windows
+  const [pinnedId, setPinnedId] = useState<string | null>(null);
+
   return (
     <div className="flex flex-1 flex-col items-center justify-center bg-black text-zinc-200">
       <h1 className="text-5xl font-light tracking-[0.3em]">ZEPHYR</h1>
       <p className="mt-6 text-sm tracking-widest item-center text-zinc-500">
         Sword-Class Frigate
       </p>
+    {/* temporary to watch whats currently pinned */}
+    <p className="text-green-400">pinned: {pinnedId ?? "none"}</p> 
 
       <svg viewBox = "120 -80 650 300" className="w-full max-w-5xl">
           {weapons.map((w) => (
-            <Hardpoint key={w.id} weapon={w} spent={false} onSelect={() => {}} />
+            <Hardpoint 
+              key={w.id}
+              weapon={w}
+              spent={false}
+              pinned={pinnedId === w.id}
+              onSelect={() => setPinnedId(w.id)}
+            />
         ))}
+        
       </svg>
     </div>
   );
