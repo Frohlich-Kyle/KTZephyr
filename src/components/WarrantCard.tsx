@@ -1,76 +1,58 @@
-import type { WarrantOfTrade } from "@/data/warrantoftrade";
+import { warrantsOfTrade } from "@/data/warrantoftrade";
 
-type HardpointProp = {
-    warrantoftrade: WarrantOfTrade;
+type WarrantBayProp = {
+    x: number;
+    y: number;
+    usedWarrants: string[];
     spent: boolean;
-    onSelect: () => void;
 }
 
-export default function Hardpoint({warrantoftrade, spent, onSelect}: HardpointProp){
+// The bridge hardpoint. One dot on the hull; hovering it opens a panel
+// showing all seven warrants (name + art only).
+export default function WarrantBay({x, y, usedWarrants, spent}: WarrantBayProp){
 
     return(
         <g className="group">
-            <circle cx={warrantoftrade.x} cy={warrantoftrade.y} r={12} fill="transparent" />
-            {/* spent is the boolean that lets the hardpoint know if has been shot yet or not */}
-            {/* if it has been shot, we use a different hardpoint entirely from now on to prevent hovering feedback */}
-            {spent ? (
-                <image
-                    href = "/art/hardpoints/hardpointSPENT.png"
-                    x = {warrantoftrade.x - 28}
-                    y = {warrantoftrade.y - 28}
-                    width = {56}
-                    height = {56}
-                    className = "[image-rendering:pixelated] pointer-events-none"
-                />
-            ) 
-            :(
-                <>
-                    <image
-                        href = "/art/hardpoints/hardpointOFF.png"
-                        x = {warrantoftrade.x - 28}
-                        y = {warrantoftrade.y - 28}
-                        width = {56}
-                        height = {56}
-                        className = "[image-rendering:pixelated] opacity-100 group-hover:opacity-0 pointer-events-none"
-                    />
-                    <image
-                        href = "/art/hardpoints/hardpointON.png"
-                        x = {warrantoftrade.x - 28}
-                        y = {warrantoftrade.y - 28}
-                        width = {56}
-                        height = {56}
-                        className = "[image-rendering:pixelated] opacity-0 group-hover:opacity-100 pointer-events-none"
-                    />
-                </>
-            )}
+            <circle cx={x} cy={y} r={12} fill="transparent" className="cursor-pointer" />
+
+            <image
+                href="/art/hardpoints/hardpointOFF.png"
+                x={x - 28}
+                y={y - 28}
+                width={56}
+                height={56}
+                className="[image-rendering:pixelated] opacity-100 group-hover:opacity-0 pointer-events-none"
+            />
+            <image
+                href="/art/hardpoints/hardpointON.png"
+                x={x - 28}
+                y={y - 28}
+                width={56}
+                height={56}
+                className="[image-rendering:pixelated] opacity-0 group-hover:opacity-100 pointer-events-none"
+            />
 
             <foreignObject
-                x={warrantoftrade.x - 90}
-                y={warrantoftrade.y - 240}
-                width={180}
-                height={220}
+                x={x - 150}
+                y={y - 160}
+                width={300}
+                height={200}
                 className="opacity-0 group-hover:opacity-100 pointer-events-none"
             >
-                {/* outer div: fills the box and pushes the panel to the bottom */}
-                <div className="flex h-full flex-col justify-end">
-                    {/* inner div: the cogitator window itself, hugs its content */}
-                    <div className="flex flex-col items-center gap-1 border border-green-500/60 bg-green-950/90 p-2 text-center shadow-[0_0_12px_rgba(34,197,94,0.25)]">
-                        <img
-                            src={warrantoftrade.art}
-                            width={64}
-                            height={64}
-                            className={`[image-rendering:pixelated] ${spent ? "grayscale brightness-75" : ""}`}
-                        />
-                        <div className={`w-full text-[16px] ${spent ? "text-red-400" : "text-green-400"}`}>
-                            {warrantoftrade.name}
+                <div className="flex flex-wrap justify-center gap-2 border border-green-500/60 bg-green-950/90 p-2">
+                    {warrantsOfTrade.map((wt) => (
+                        <div key={wt.id} className="flex w-[64px] flex-col items-center">
+                            <img
+                                src={wt.art}
+                                width={48}
+                                height={48}
+                                className={`[image-rendering:pixelated] ${usedWarrants.includes(wt.id) ? "grayscale brightness-75" : ""}`}
+                            />
+                            <div className="text-center text-[9px] leading-tight text-green-400">
+                                {wt.name}
+                            </div>
                         </div>
-                        <div className={`w-full text-[11px] ${spent ? "text-red-400" : "text-green-400"}`}>
-                            {warrantoftrade.when}
-                        </div>
-                        <div className={`w-full text-[12px] ${spent ? "text-red-400" : "text-green-400"}`}>
-                            {warrantoftrade.effect}
-                        </div>
-                    </div>
+                    ))}
                 </div>
             </foreignObject>
         </g>

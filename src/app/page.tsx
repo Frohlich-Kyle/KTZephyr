@@ -2,8 +2,9 @@
 import { useState } from "react";
 
 import Hardpoint from "@/components/Hardpoint";
+import WarrantBay from "@/components/WarrantCard";
 import { weapons } from "@/data/weapon";
-import { WarrantOfTrade, WARRANT_SEALS} from "@/data/warrantoftrade"
+import { WARRANT_SEALS } from "@/data/warrantoftrade";
 
 
 export default function Home() {
@@ -73,7 +74,7 @@ export default function Home() {
     {/* temporary to watch whats currently pinned */}
     <p className="text-green-400">pinned: {pinnedId ?? "none"}</p> 
 
-      <svg viewBox ="120 -80 650 360" className="w-full max-w-5xl">
+      <svg viewBox ="100 -200 700 800" className="w-full max-w-5xl">
           {weapons.map((w) => (
             <Hardpoint 
               key={w.id}
@@ -87,8 +88,10 @@ export default function Home() {
               reloading={reloadingId === w.id}
             />
         ))}
-        
+
+          <WarrantBay x={250} y={40} usedWarrants={usedWarrants} spent={false} />
       </svg>
+
     </div>
     </>
   );
