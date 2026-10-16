@@ -71,7 +71,7 @@ export default function Home() {
         Sword-Class Frigate
       </p>
     {/* temporary to watch whats currently pinned */}
-    <p className="text-green-400">pinned: {pinnedId ?? "none"}</p> 
+    <p className="text-green-400">COGITATOR SELECTION: {pinnedId ?? "AWAITING"}</p> 
 
       <svg viewBox="80 -140 700 440" className="min-h-0 w-full flex-1">
           {weapons.map((w) => (
@@ -93,8 +93,8 @@ export default function Home() {
             y={40}
             usedWarrants={usedWarrants}
             spent={false}
-            pinned={pinnedId === "bridge"}
-            onSelect={() => setPinnedId(pinnedId === "bridge" ? null : "bridge")}
+            pinned={pinnedId === "BRIDGE"}
+            onSelect={() => setPinnedId(pinnedId === "BRIDGE" ? null : "BRIDGE")}
             />
       </svg>
 

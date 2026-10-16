@@ -19,7 +19,7 @@ export type Weapon = {
 // line by line. Do not re-sort or deduplicate these.
 export const weapons: Weapon[] = [
   {
-    id: "macrocannon",
+    id: "MACROCANNON",
     title: "Mars Pattern",
     name: "Macrocannon",
     art: "/art/guns/macrocannon.png",
@@ -31,7 +31,7 @@ export const weapons: Weapon[] = [
     y: 180,
   },
   {
-    id: "guided-shell",
+    id: "GUIDED SHELL",
     title: "Vortex",
     name: "Guided Shell",
     art: "/art/guns/guided-shell.png",
@@ -43,7 +43,7 @@ export const weapons: Weapon[] = [
     y: 180,
   },
   {
-    id: "cluster-bomb",
+    id: "CLUSTER BOMB",
     title: "Jovian Missile Battery",
     name: "Cluster Bomb",
     art: "/art/guns/cluster-bomb.png",
@@ -55,7 +55,7 @@ export const weapons: Weapon[] = [
     y: 180,
   },
   {
-    id: "archeotech-beam",
+    id: "ARCHEOTECH BEAM",
     title: "Star-flare",
     name: "Archeotech Beam",
     art: "/art/guns/archeotech-beam.png",
@@ -67,7 +67,7 @@ export const weapons: Weapon[] = [
     y: 180,
   },
   {
-    id: "plasma-battery",
+    id: "PLASMA BATTERY",
     title: "Ryza Pattern",
     name: "Plasma Battery",
     art: "/art/guns/plasma-battery.png",
