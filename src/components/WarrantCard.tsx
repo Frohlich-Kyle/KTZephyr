@@ -5,15 +5,17 @@ type WarrantBayProp = {
     y: number;
     usedWarrants: string[];
     spent: boolean;
+    pinned: boolean;
+    onSelect: () => void;  
 }
 
 // The bridge hardpoint. One dot on the hull; hovering it opens a panel
 // showing all seven warrants (name + art only).
-export default function WarrantBay({x, y, usedWarrants, spent}: WarrantBayProp){
+export default function WarrantBay({x, y, usedWarrants, spent, pinned, onSelect}: WarrantBayProp){
 
     return(
         <g className="group">
-            <circle cx={x} cy={y} r={12} fill="transparent" className="cursor-pointer" />
+            <circle cx={x} cy={y} r={12} fill="transparent" onClick={onSelect} className="cursor-pointer" />
 
             <image
                 href="/art/hardpoints/hardpointOFF.png"
@@ -36,9 +38,8 @@ export default function WarrantBay({x, y, usedWarrants, spent}: WarrantBayProp){
                 x={x - 150}
                 y={y - 160}
                 width={300}
-                height={200}
-                className="opacity-0 group-hover:opacity-100 pointer-events-none"
-            >
+                height={145}
+                className={pinned ? "opacity-100 pointer-events-auto" : "opacity-0 group-hover:opacity-100 pointer-events-none"}>
                 <div className="flex flex-wrap justify-center gap-2 border border-green-500/60 bg-green-950/90 p-2">
                     {warrantsOfTrade.map((wt) => (
                         <div key={wt.id} className="flex w-[64px] flex-col items-center">

@@ -13,7 +13,7 @@ export default function Home() {
   const [pickedEquipment, setPickedEquipment] = useState<string[]>([]);
   const [numVictoryPoints, setNumVictoryPoints] = useState<number>(0);
 
-  //static values to keep in mind, but dont change except at the start
+  //values to keep in mind of whats been used and whats left number wise
   const warrantsUsed = usedWarrants.length;
   const warrantsLocked = warrantsUsed >= WARRANT_SEALS;
   const equipmentCapacity = usedWarrants.includes("consideration") ? 5 : 4
@@ -48,7 +48,6 @@ export default function Home() {
   //keeps track of rapid gunnery state, outside of weapons
   const [spentRapidGunnery, setRapidGunnery] = useState<boolean>(false);
 
-
   //reloads a spent weapon using rapid gunnery
   function rapidGunnery(id: string) {
     setSpentWeapons(spentWeapons.filter((w) => w !== id));
@@ -59,22 +58,22 @@ export default function Home() {
   return (
     <>
     {/* shown only in portrait */}
-    <div className="flex flex-1 flex-col items-center justify-center bg-black text-green-400 landscape:hidden">
+    <div className="flex h-screen flex-col items-center justify-center overflow-hidden bg-black text-zinc-200 landscape:hidden">
         <p className="text-2xl tracking-[0.3em]">PLEASE ROTATE YOUR DEVICE</p>
         <p className="mt-4 text-sm tracking-widest text-zinc-500">
           To avoid more headaches and pain, also turn on rotation lock.
         </p>
     </div>
 
-    <div className={`flex flex-1 flex-col items-center justify-center bg-black text-zinc-200 ${isShaking ? "shake" : ""}`}>
-      <h1 className="text-5xl font-light tracking-[0.3em]">ZEPHYR</h1>
-      <p className="mt-6 text-sm tracking-widest item-center text-zinc-500">
+    <div className={`flex h-screen flex-col items-center justify-center overflow-hidden bg-black text-zinc-200 portrait:hidden ${isShaking ? "shake" : ""}`}>
+      <h1 className="text-2xl tracking-[0.3em] sm:text-5xl">ZEPHYR</h1>
+      <p className="mt-6 text-sm tracking-widest items-center text-zinc-500">
         Sword-Class Frigate
       </p>
     {/* temporary to watch whats currently pinned */}
     <p className="text-green-400">pinned: {pinnedId ?? "none"}</p> 
 
-      <svg viewBox ="100 -200 700 800" className="w-full max-w-5xl">
+      <svg viewBox="80 -140 700 440" className="min-h-0 w-full flex-1">
           {weapons.map((w) => (
             <Hardpoint 
               key={w.id}
@@ -89,7 +88,14 @@ export default function Home() {
             />
         ))}
 
-          <WarrantBay x={250} y={40} usedWarrants={usedWarrants} spent={false} />
+          <WarrantBay
+            x={250}
+            y={40}
+            usedWarrants={usedWarrants}
+            spent={false}
+            pinned={pinnedId === "bridge"}
+            onSelect={() => setPinnedId(pinnedId === "bridge" ? null : "bridge")}
+            />
       </svg>
 
     </div>

@@ -3,6 +3,37 @@
 Append-only. New entries at the top. Record the *reason*, not just the outcome —
 the reason is what's still useful in three months.
 
+## 2026-10-16 — deployed: ktzephyr.com is live
+
+- **Live at https://ktzephyr.com**, Cloudflare, auto-deploying from `main`.
+- **Domain bought through Cloudflare Registrar**, so the zone was already in the
+  account and attaching it was two clicks — no nameserver change, no propagation
+  wait.
+- **Static export confirmed working.** `output: "export"` + `images: { unoptimized: true }`
+  produce `out/` (~1.1MB). Verified standalone with `npx serve out` — a dumb file
+  server with no Next.js knowledge runs the whole app. That test is the proof the
+  app needs no server.
+- **Had to remove `cacheComponents: true` and `partialPrefetching: true`** from
+  `next.config.ts`. Both enable Partial Prerendering, which errors with
+  `Invariant: PPR cannot be enabled in export mode`. They were create-next-app
+  defaults providing server-side features this app can't use anyway.
+- **First deploy failed in an instructive way.** The Workers flow's default
+  `npx wrangler deploy` found no config, guessed "Next.js app", and auto-ran the
+  **OpenNext adapter migration** — which converts the app to run as a *server* on
+  Workers. It then failed looking for `.next/standalone/`, which a static export
+  doesn't produce. Nothing touched the local repo; it all happened in the build
+  container.
+- **Fix: a `wrangler.jsonc` declaring static assets** — `"assets": { "directory": "./out" }`.
+  With a config present, wrangler stops auto-detecting and skips the adapter.
+- **Naming decided:** `ktzephyr.com` kept, on Kyle's reasoning that `kt-` is an
+  established convention in Kill Team community tooling (ktcards, ktdash), so it
+  parses instantly for the actual audience as "a Kill Team tool called Zephyr."
+  An earlier concern about GW marks in domains was overstated — `kt` is a
+  two-letter abbreviation, not confusingly similar to "Kill Team" as a string.
+- **Hosting account:** shared with Glenn, deliberately. Pages/Workers projects are
+  independent of zones, and separate accounts would only matter for billing split
+  or collaborator access. Flagged: that account now gates both, so 2FA matters.
+
 ## 2026-10-15 — firing mechanism working; Rapid Gunnery added
 
 - **The core loop is built:** click a hardpoint to pin its card, FIRE marks the

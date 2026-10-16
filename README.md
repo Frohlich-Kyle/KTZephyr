@@ -9,7 +9,8 @@ The *Zephyr* is Kyle's own vessel, from a Rogue Trader campaign he ran — not
 GW's ship. Intended to go **public and free, with an optional donation link**
 (no paywall — see the publishing posture doc for why). No deadline.
 
-**Stack:** React + Next.js + TypeScript, static export, Cloudflare Pages.
+**Live at https://ktzephyr.com** — React + Next.js + TypeScript, static export,
+Cloudflare, auto-deploying from `main`.
 
 **Status:** design complete enough to start coding. No code yet. Legal questions
 **closed** ([07](docs/07-legal-checklist.md)). Outstanding: the mobile hover
