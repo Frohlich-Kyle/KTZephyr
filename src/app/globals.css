@@ -27,10 +27,10 @@ body {
 
 @keyframes smallShake {
   0%   { transform: translate(0, 0) rotate(0deg); }
-  12%  { transform: translate(-3px, 3px) rotate(-1.5deg); }
-  25%  { transform: translate(3px, -3px) rotate(1.5deg); }
-  45%  { transform: translate(-3px, 3px) rotate(-1.5deg); }
-  70%  { transform: translate(3px, -3px) rotate(1.5deg); }
+  12%  { transform: translate(-3px, 3px) rotate(-1deg); }
+  25%  { transform: translate(3px, -3px) rotate(1deg); }
+  45%  { transform: translate(-3px, 3px) rotate(-1deg); }
+  70%  { transform: translate(3px, -3px) rotate(1deg); }
   100% { transform: translate(0, 0) rotate(0deg); }
 }
 
