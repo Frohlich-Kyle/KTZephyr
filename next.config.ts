@@ -4,8 +4,8 @@ const nextConfig: NextConfig = {
   /* config options here */
   // Pin the project root: there is a stray package-lock.json in the home
   // directory that Turbopack would otherwise try to treat as the root.
-  cacheComponents: true,
-  partialPrefetching: true,
+  output: "export",
+  images: { unoptimized: true },
   turbopack: {
     root: import.meta.dirname,
     rules: {
