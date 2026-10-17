@@ -58,11 +58,11 @@ export default function Home() {
   return (
     <>
     {/* shown only in portrait */}
-    <div className="flex h-screen flex-col items-center justify-center overflow-hidden bg-black text-zinc-200 landscape:hidden">
-        <p className="text-2xl tracking-[0.3em] items-center justify-center">
+    <div className="flex h-screen flex-col items-center justify-center overflow-hidden bg-black text-zinc-200 px-6 text-center landscape:hidden">
+        <p className="text-2xl tracking-[0.3em]">
           PLEASE ROTATE YOUR DEVICE
         </p>
-        <p className="mt-4 text-sm tracking-widest text-zinc-500 items-center justify-center">
+        <p className="mt-4 text-sm tracking-widest text-zinc-500 ">
           To avoid more headaches and pain, also turn on rotation lock.
         </p>
     </div>
