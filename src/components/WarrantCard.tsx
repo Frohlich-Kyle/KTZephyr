@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { warrantsOfTrade } from "@/data/warrantoftrade";
 
 type WarrantBayProp = {
@@ -13,7 +14,12 @@ type WarrantBayProp = {
 
 // The bridge hardpoint. One dot on the hull; hovering it opens a panel
 // showing all seven warrants (name + art only).
-export default function WarrantBay({x, y, usedWarrants, spent, pinned, onSelect}: WarrantBayProp){
+export default function WarrantBay({x, y, usedWarrants, locked, onUse, spent, pinned, onSelect}: WarrantBayProp){
+
+    const [pinnedWarrantId, setPinnedWarrantId] = useState<string | null>(null);
+    const [hoveredWarrantId, setHoveredWarrantId] = useState<string | null>(null);
+    const shownId = hoveredWarrantId ?? pinnedWarrantId;
+    const shown = warrantsOfTrade.find((w) => w.id === shownId);
 
     return(
         <g className="group">
@@ -38,26 +44,75 @@ export default function WarrantBay({x, y, usedWarrants, spent, pinned, onSelect}
 
             <foreignObject
                 x={x - 150}
-                y={y - 160}
+                y={y - 180}
                 width={300}
-                height={145}
+                height={185}
                 className={pinned ? "opacity-100 pointer-events-auto" : "opacity-0 group-hover:opacity-100 pointer-events-none"}>
                 <div className="flex flex-wrap justify-center gap-2 border border-green-500/60 bg-green-950/90 p-2">
-                    {warrantsOfTrade.map((wt) => (
-                        <div key={wt.id} className="flex w-[64px] flex-col items-center">
-                            <img
-                                src={wt.art}
-                                width={48}
-                                height={48}
-                                className={`[image-rendering:pixelated] ${usedWarrants.includes(wt.id) ? "grayscale brightness-75" : ""}`}
-                            />
-                            <div className="text-center text-[9px] leading-tight text-green-400">
-                                {wt.name}
+
+                    {warrantsOfTrade.map((wt) => {
+                        const unavailable = usedWarrants.includes(wt.id) || locked;
+                        const selected = pinnedWarrantId === wt.id;
+
+                        return (
+                            <div
+                                key={wt.id}
+                                onClick={() => setPinnedWarrantId(selected ? null : wt.id)}
+                                onMouseEnter={() => setHoveredWarrantId(wt.id)}
+                                onMouseLeave={() => setHoveredWarrantId(null)}
+                                className={`flex w-[64px] cursor-pointer flex-col items-center border p-1 ${
+                                    selected ? "border-green-400" : "border-transparent"
+                                }`}
+                            >
+                                <img
+                                    src={wt.art}
+                                    width={48}
+                                    height={48}
+                                    className={`[image-rendering:pixelated] ${unavailable ? "grayscale brightness-75" : ""}`}
+                                />
+                                <div className={`text-center text-[9px] leading-tight ${
+                                    unavailable ? "text-red-400/60" : "text-green-400"
+                                }`}>
+                                    {wt.name}
+                                </div>
+
+                                {selected && !unavailable && (
+                                    <button
+                                        onClick={() => onUse(wt.id)}
+                                        className="mt-1 w-full border border-green-400/70 text-[9px] text-green-300 hover:bg-green-500/20"
+                                    >
+                                        USE
+                                    </button>
+                                )}
                             </div>
-                        </div>
-                    ))}
+                        );
+                    })}
+
                 </div>
             </foreignObject>
+            {pinned && shown && (
+                <foreignObject
+                    x={x + 160}
+                    y={y - 180}
+                    width={240}
+                    height={185}
+                    className="pointer-events-none"
+                >
+                    <div className="flex h-full flex-col gap-1 border border-green-500/60 bg-green-950/90 p-2">
+                        <div className="flex items-center justify-center gap-2">
+                            <img src={shown.art} width={40} height={40} className="[image-rendering:pixelated]" />
+                            <div className="text-[12px] text-green-400">{shown.name}</div>
+                        </div>
+                        <div className="text-[8px] uppercase text-center justify-center tracking-widest text-green-500/70">
+                            {shown.when}
+                        </div>
+                        <div className="text-[9px] text-center justify-center leading-snug text-green-300">
+                            {shown.effect}
+                        </div>
+                    </div>
+                </foreignObject>
+            )}
+
         </g>
     );
 }
