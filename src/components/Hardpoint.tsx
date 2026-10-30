@@ -64,7 +64,7 @@ export default function Hardpoint({weapon, spent, pinned, onSelect, onFire, spen
                             src={weapon.art}
                             width={64}
                             height={64}
-                            className={`[image-rendering:pixelated] ${spent ? "grayscale brightness-75" : ""}`}
+                            className={`[image-rendering:pixelated] ${spent}`}
                         />
                         <div className={`w-full text-[11px] ${spent ? "text-red-400" : "text-green-400"}`}>
                             {weapon.title}
