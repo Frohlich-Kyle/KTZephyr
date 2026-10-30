@@ -108,8 +108,8 @@ export default function Home() {
           <div>- Turning point tracker</div>
           <div>- History of events on turning points</div>
           <div>- Rejuvenat Adept (Medic!) automation and tracker</div>
-          <div>- Voidmaster (Hardy) tracker and automation</div>
-          <div>- Voidsman (Crewman) tracker and automation</div>
+          <div>- Voidmaster (Hardy) automation and tracker</div>
+          <div>- Voidsman (Crewman) automation and tracker</div>
         </div>
       </div>
     )}
