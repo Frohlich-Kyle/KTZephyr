@@ -85,14 +85,13 @@ export default function WarrantBay({x, y, usedWarrants, locked, onUse, spent, pi
                                 onMouseLeave={() => setHoveredWarrantId(null)}
                                 className={`flex w-[64px] cursor-pointer flex-col items-center border p-1 ${
                                     selected ? "border-green-400" : "border-transparent"
-                                }`}
+                                } ${unavailable ? "bg-red-950/70" : ""}`}
                             >
                                 <img
                                     src={wt.art}
                                     width={48}
                                     height={48}
-                                    className={`[image-rendering:pixelated] ${unavailable ? "grayscale brightness-75" : ""}}`}
-
+                                    className="[image-rendering:pixelated]"
                                 />
                                 <div className={`text-center text-[9px] leading-tight ${
                                     unavailable ? "text-red-400/60" : "text-green-400"
