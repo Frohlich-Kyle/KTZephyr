@@ -20,6 +20,7 @@ export default function WarrantBay({x, y, usedWarrants, locked, onUse, spent, pi
     const [hoveredWarrantId, setHoveredWarrantId] = useState<string | null>(null);
     const shownId = hoveredWarrantId ?? pinnedWarrantId;
     const shown = warrantsOfTrade.find((w) => w.id === shownId);
+    const pinnedUnavailable = pinnedWarrantId === null || usedWarrants.includes(pinnedWarrantId) || locked;
 
     return(
         <g className="group">
@@ -42,9 +43,28 @@ export default function WarrantBay({x, y, usedWarrants, locked, onUse, spent, pi
                 className="[image-rendering:pixelated] opacity-0 group-hover:opacity-100 pointer-events-none"
             />
 
+            {pinnedWarrantId && !pinnedUnavailable && (
+            <foreignObject
+                x={x - 60}
+                y={y + 30}
+                width={120}
+                height={60}
+                className="pointer-events-auto"
+            >
+                <div className="flex flex-col items-center border border-green-500/60 bg-green-950/90 p-2">
+                <button
+                    onClick={() => onUse(pinnedWarrantId)}
+                    className="mt-1 w-full border border-green-400/70 text-[9px] text-green-300 hover:bg-green-500/20"
+                >
+                    USE
+                </button>
+                </div>
+            </foreignObject>
+            
+            )}
             <foreignObject
                 x={x - 150}
-                y={y - 180}
+                y={y - 185}
                 width={300}
                 height={185}
                 className={pinned ? "opacity-100 pointer-events-auto" : "opacity-0 group-hover:opacity-100 pointer-events-none"}>
@@ -75,15 +95,6 @@ export default function WarrantBay({x, y, usedWarrants, locked, onUse, spent, pi
                                 }`}>
                                     {wt.name}
                                 </div>
-
-                                {selected && !unavailable && (
-                                    <button
-                                        onClick={() => onUse(wt.id)}
-                                        className="mt-1 w-full border border-green-400/70 text-[9px] text-green-300 hover:bg-green-500/20"
-                                    >
-                                        USE
-                                    </button>
-                                )}
                             </div>
                         );
                     })}
@@ -95,12 +106,12 @@ export default function WarrantBay({x, y, usedWarrants, locked, onUse, spent, pi
                     x={x + 160}
                     y={y - 180}
                     width={240}
-                    height={185}
+                    height={160}
                     className="pointer-events-none"
                 >
                     <div className="flex h-full flex-col gap-1 border border-green-500/60 bg-green-950/90 p-2">
                         <div className="flex items-center justify-center gap-2">
-                            <img src={shown.art} width={40} height={40} className="[image-rendering:pixelated]" />
+                            <img src={shown.art} width={80} height={80} className="[image-rendering:pixelated]" />
                             <div className="text-[12px] text-green-400">{shown.name}</div>
                         </div>
                         <div className="text-[8px] uppercase text-center justify-center tracking-widest text-green-500/70">

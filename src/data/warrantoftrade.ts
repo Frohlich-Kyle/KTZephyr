@@ -69,7 +69,7 @@ export const warrantsOfTrade: WarrantOfTrade[] = [
     name: "Seize",
     art: "/art/warrants/seize.png",
     when: "Strategy phase, after the initiative roll-off",
-    effect: "Re-roll your die.",
+    effect: "Re-roll your (initiative) die.",
     x: 500,
     y: 100,
   },

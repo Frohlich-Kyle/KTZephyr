@@ -97,7 +97,7 @@ export default function Home() {
 
           <WarrantBay
             x={250}
-            y={40}
+            y={50}
             usedWarrants={usedWarrants}
             locked={warrantsLocked}
             onUse={useWarrant}
