@@ -58,7 +58,6 @@ export default function WarrantBay({x, y, usedWarrants, locked, onUse, spent, pi
                 <button
                     onClick={() => onUse(activeWarrantId)}
                     className="mt-1 w-full border border-green-400/70 text-[9px] text-green-300 hover:bg-green-500/20"
-                    
                 >
                     USE
                 </button>

@@ -60,6 +60,10 @@ export default function Home() {
     triggerReload(id);
   }
 
+  
+
+  const [openModal, setOpenModal] = useState<"to do" | null> (null);
+
   return (
     <>
     {/* shown only in portrait */}
@@ -71,6 +75,44 @@ export default function Home() {
           To avoid more headaches and pain, also turn on rotation lock.
         </p>
     </div>
+
+    <div className="fixed left-3 top-3 z-10 flex flex-col gap-1 border border-green-500/60 bg-green-950/90 p-2 portrait:hidden">
+      <button
+          onClick={() => setOpenModal("to do")}
+          className="border border-green-400/70 px-2 py-1 text-[12px] text-green-300 hover:bg-green-500/20"
+      >
+          To Do List
+      </button>
+      
+    </div>
+    {openModal === "to do" && (
+      <div
+        onClick={() => setOpenModal(null)}
+        className="fixed inset-0 z-20 flex items-center justify-center bg-black/70"
+      >
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="...the green box..."
+        >
+          <div>- Pixel art of the ship itself</div>
+          <div>- Victory point tracker</div>
+          <div>- CP counter</div>
+          <div>- Equipment hardpoint and selection</div>
+          <div>- Rapid Gunnery (Equipment) automation</div>
+          <div>- Consideration (Warrant of Trade) automation</div>
+          <div>- Coordinate (Warrant of Trade) automation</div>
+          <div>- Strategic Ploys</div>
+          <div>- Firefight Ploys</div>
+          <div>- Unit datasheets and trackers</div>
+          <div>- Elucia Vhane (Reputation to Maintain) automation</div>
+          <div>- Turning point tracker</div>
+          <div>- History of events on turning points</div>
+          <div>- Rejuvenat Adept (Medic!) automation and tracker</div>
+          <div>- Voidmaster (Hardy) tracker and automation</div>
+          <div>- Voidsman (Crewman) tracker and automation</div>
+        </div>
+      </div>
+    )}
 
     <div className={`flex h-screen flex-col items-center justify-center overflow-hidden bg-black text-zinc-200 portrait:hidden ${isShaking ? "shake" : ""}`}>
       <h1 className="text-2xl tracking-[0.3em] sm:text-5xl">ZEPHYR</h1>
