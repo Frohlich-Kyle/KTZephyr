@@ -17,12 +17,13 @@ type WarrantBayProp = {
 // showing all seven warrants (name + art only).
 export default function WarrantBay({x, y, usedWarrants, locked, onUse, spent, pinned, onSelect, WARRANT_SEALS}: WarrantBayProp){
 
+    
     const [pinnedWarrantId, setPinnedWarrantId] = useState<string | null>(null);
     const [hoveredWarrantId, setHoveredWarrantId] = useState<string | null>(null);
-    const shownId = hoveredWarrantId ?? pinnedWarrantId;
+    const activeWarrantId = pinned ? pinnedWarrantId : null;
+    const shownId = hoveredWarrantId ?? activeWarrantId;
     const shown = warrantsOfTrade.find((w) => w.id === shownId);
     const pinnedUnavailable = pinnedWarrantId === null || usedWarrants.includes(pinnedWarrantId) || locked;
-    const activeWarrantId = pinned ? pinnedWarrantId : null;
 
     return(
         <g className="group">
@@ -55,7 +56,7 @@ export default function WarrantBay({x, y, usedWarrants, locked, onUse, spent, pi
             >
                 <div className="flex flex-col items-center border border-green-500/60 bg-green-950/90 p-2">
                 <button
-                    onClick={() => onUse(pinnedWarrantId)}
+                    onClick={() => onUse(activeWarrantId)}
                     className="mt-1 w-full border border-green-400/70 text-[9px] text-green-300 hover:bg-green-500/20"
                     
                 >
@@ -75,7 +76,7 @@ export default function WarrantBay({x, y, usedWarrants, locked, onUse, spent, pi
 
                     {warrantsOfTrade.map((wt) => {
                         const unavailable = usedWarrants.includes(wt.id) || locked;
-                        const selected = pinnedWarrantId === wt.id;
+                        const selected = activeWarrantId === wt.id;
 
                         return (
                             <div
