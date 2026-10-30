@@ -9,12 +9,13 @@ type WarrantBayProp = {
     onUse: (id: string) => void;
     spent: boolean;
     pinned: boolean;
-    onSelect: () => void;  
+    onSelect: () => void;
+    WARRANT_SEALS: number;  
 }
 
 // The bridge hardpoint. One dot on the hull; hovering it opens a panel
 // showing all seven warrants (name + art only).
-export default function WarrantBay({x, y, usedWarrants, locked, onUse, spent, pinned, onSelect}: WarrantBayProp){
+export default function WarrantBay({x, y, usedWarrants, locked, onUse, spent, pinned, onSelect, WARRANT_SEALS}: WarrantBayProp){
 
     const [pinnedWarrantId, setPinnedWarrantId] = useState<string | null>(null);
     const [hoveredWarrantId, setHoveredWarrantId] = useState<string | null>(null);
@@ -46,7 +47,7 @@ export default function WarrantBay({x, y, usedWarrants, locked, onUse, spent, pi
             {pinnedWarrantId && !pinnedUnavailable && (
             <foreignObject
                 x={x - 60}
-                y={y + 30}
+                y={y + 18}
                 width={120}
                 height={60}
                 className="pointer-events-auto"
@@ -55,18 +56,19 @@ export default function WarrantBay({x, y, usedWarrants, locked, onUse, spent, pi
                 <button
                     onClick={() => onUse(pinnedWarrantId)}
                     className="mt-1 w-full border border-green-400/70 text-[9px] text-green-300 hover:bg-green-500/20"
+                    
                 >
                     USE
                 </button>
                 </div>
             </foreignObject>
-            
+
             )}
             <foreignObject
                 x={x - 150}
-                y={y - 185}
+                y={y - 198}
                 width={300}
-                height={185}
+                height={188}
                 className={pinned ? "opacity-100 pointer-events-auto" : "opacity-0 group-hover:opacity-100 pointer-events-none"}>
                 <div className="flex flex-wrap justify-center gap-2 border border-green-500/60 bg-green-950/90 p-2">
 
@@ -97,10 +99,15 @@ export default function WarrantBay({x, y, usedWarrants, locked, onUse, spent, pi
                                 </div>
                             </div>
                         );
+                        
                     })}
-
+                    <div className="text-[10px] text-green-400">
+                        Warrant uses remaining: {WARRANT_SEALS - usedWarrants.length}
+                    </div>
                 </div>
+
             </foreignObject>
+
             {pinned && shown && (
                 <foreignObject
                     x={x + 160}
@@ -112,13 +119,15 @@ export default function WarrantBay({x, y, usedWarrants, locked, onUse, spent, pi
                     <div className="flex h-full flex-col gap-1 border border-green-500/60 bg-green-950/90 p-2">
                         <div className="flex items-center justify-center gap-2">
                             <img src={shown.art} width={80} height={80} className="[image-rendering:pixelated]" />
-                            <div className="text-[12px] text-green-400">{shown.name}</div>
+                            <div className="text-[12px] text-green-400">
+                                {shown.name}
+                            </div>
                         </div>
                         <div className="text-[8px] uppercase text-center justify-center tracking-widest text-green-500/70">
-                            {shown.when}
+                            When: {shown.when}
                         </div>
                         <div className="text-[9px] text-center justify-center leading-snug text-green-300">
-                            {shown.effect}
+                            Effect: {shown.effect}
                         </div>
                     </div>
                 </foreignObject>

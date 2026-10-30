@@ -97,13 +97,14 @@ export default function Home() {
 
           <WarrantBay
             x={250}
-            y={50}
+            y={70}
             usedWarrants={usedWarrants}
             locked={warrantsLocked}
             onUse={useWarrant}
             spent={false}
             pinned={pinnedId === "BRIDGE"}
             onSelect={() => setPinnedId(pinnedId === "BRIDGE" ? null : "BRIDGE")}
+            WARRANT_SEALS={WARRANT_SEALS}
             />
       </svg>
 
