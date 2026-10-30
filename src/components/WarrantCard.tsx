@@ -4,6 +4,8 @@ type WarrantBayProp = {
     x: number;
     y: number;
     usedWarrants: string[];
+    locked: boolean;
+    onUse: (id: string) => void;
     spent: boolean;
     pinned: boolean;
     onSelect: () => void;  

@@ -9,13 +9,18 @@ import { WARRANT_SEALS } from "@/data/warrantoftrade";
 
 export default function Home() {
   //things that need to be remembered by react
-  const [usedWarrants, setUsedWarrants] = useState<string[]>([]);
-  const [pickedEquipment, setPickedEquipment] = useState<string[]>([]);
-  const [numVictoryPoints, setNumVictoryPoints] = useState<number>(0);
-
+  
   //values to keep in mind of whats been used and whats left number wise
+  const [usedWarrants, setUsedWarrants] = useState<string[]>([]);
+  function useWarrant(id: string){
+    setUsedWarrants(prev => [...prev, id]);
+  }
   const warrantsUsed = usedWarrants.length;
   const warrantsLocked = warrantsUsed >= WARRANT_SEALS;
+
+  //various counters for tracking other selections
+  const [pickedEquipment, setPickedEquipment] = useState<string[]>([]);
+  const [numVictoryPoints, setNumVictoryPoints] = useState<number>(0);
   const equipmentCapacity = usedWarrants.includes("consideration") ? 5 : 4
 
   //for pinning windows
@@ -94,6 +99,8 @@ export default function Home() {
             x={250}
             y={40}
             usedWarrants={usedWarrants}
+            locked={warrantsLocked}
+            onUse={useWarrant}
             spent={false}
             pinned={pinnedId === "BRIDGE"}
             onSelect={() => setPinnedId(pinnedId === "BRIDGE" ? null : "BRIDGE")}
