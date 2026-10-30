@@ -22,6 +22,7 @@ export default function WarrantBay({x, y, usedWarrants, locked, onUse, spent, pi
     const shownId = hoveredWarrantId ?? pinnedWarrantId;
     const shown = warrantsOfTrade.find((w) => w.id === shownId);
     const pinnedUnavailable = pinnedWarrantId === null || usedWarrants.includes(pinnedWarrantId) || locked;
+    const activeWarrantId = pinned ? pinnedWarrantId : null;
 
     return(
         <g className="group">
@@ -44,7 +45,7 @@ export default function WarrantBay({x, y, usedWarrants, locked, onUse, spent, pi
                 className="[image-rendering:pixelated] opacity-0 group-hover:opacity-100 pointer-events-none"
             />
 
-            {pinnedWarrantId && !pinnedUnavailable && (
+            {pinned && activeWarrantId && !pinnedUnavailable && (
             <foreignObject
                 x={x - 60}
                 y={y + 18}
