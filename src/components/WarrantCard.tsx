@@ -88,7 +88,7 @@ export default function WarrantBay({x, y, usedWarrants, locked, onUse, spent, pi
                                 } ${unavailable ? "bg-red-950/70" : ""}`}
                             >
                                 <img
-                                    src={wt.art}
+                                    src={unavailable ? wt.art.replace(".png", "-spent.png") : wt.art}
                                     width={48}
                                     height={48}
                                     className="[image-rendering:pixelated]"

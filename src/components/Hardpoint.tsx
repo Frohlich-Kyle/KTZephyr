@@ -65,7 +65,7 @@ export default function Hardpoint({weapon, spent, pinned, onSelect, onFire, spen
                             : "border-green-500/60 bg-green-950/90 shadow-[0_0_12px_rgba(34,197,94,0.25)]"
                     }`}>
                         <img
-                            src={weapon.art}
+                            src={spent ? weapon.art.replace(".png", "-spent.png") : weapon.art}
                             width={64}
                             height={64}
                             className="[image-rendering:pixelated]"
