@@ -91,7 +91,7 @@ export default function WarrantBay({x, y, usedWarrants, locked, onUse, spent, pi
                                     src={wt.art}
                                     width={48}
                                     height={48}
-                                    className={`[image-rendering:pixelated] ${unavailable ? "grayscale brightness-75" : ""}`}
+                                    className={`[image-rendering:pixelated] ${unavailable}`}
                                 />
                                 <div className={`text-center text-[9px] leading-tight ${
                                     unavailable ? "text-red-400/60" : "text-green-400"
