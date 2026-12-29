@@ -5,17 +5,13 @@ Privateer Support Assets from the flank gun decks (once per engagement,
 permanently), track Command Points and Warrants of Trade at the helm, and keep
 your equipment loadout in the midships armory.
 
-The *Zephyr* is Kyle's own vessel, from a Rogue Trader campaign he ran — not
-GW's ship. Intended to go **public and free, with an optional donation link**
-(no paywall — see the publishing posture doc for why). No deadline.
+The *Zephyr* is the name of a voidship I gave to my players in a Rogue Trader
+game long ago. It felt like the only fitting name for a personal ship while
+trying to avoid at least some protected words.
 
 **Live at https://ktzephyr.com** — React + Next.js + TypeScript, static export,
 Cloudflare, auto-deploying from `main`.
 
-**Status:** design complete enough to start coding. No code yet. Legal questions
-**closed** ([07](docs/07-legal-checklist.md)). Outstanding: the mobile hover
-approach, the hull drawing and accent color (Kyle's own), and a verification pass
-over the two rules data files — see [05](docs/05-open-questions.md).
 
 **New to React?** Start at [09-react-notes.md](docs/09-react-notes.md).
 
